@@ -1,0 +1,40 @@
+# omp provider block — paste under `providers:` in ~/.omp/agent/models.yml
+# Replace <PASTE-KEY-HERE> with your ull_ key (this file stays local; it is the one
+# exception to "no key in the repo" — or point apiKey at the env var instead).
+# Model ids/limits below were read from the live catalog on 2026-12-21 — re-check
+# with: curl -sS 'https://api.martllm.com/v1/models?type=chat' before trusting them.
+martllm:
+  baseUrl: https://api.martllm.com/v1
+  api: openai-completions
+  apiKey: <PASTE-KEY-HERE>
+  models:
+    - id: qwen/qwen3.8-flash            # daily driver: 1M ctx, tools, reasoning, vision
+      name: qwen/qwen3.8-flash
+      contextWindow: 1000000
+      maxTokens: 65536
+      reasoning: true
+      input: [text, image, video]
+    - id: openai/gpt-6-luna             # best experience per dollar
+      name: openai/gpt-6-luna
+      contextWindow: 1050000
+      maxTokens: 128000
+      reasoning: true
+      input: [text, image]
+    - id: qwen/qwen-3-8-27b             # cheapest capable
+      name: qwen/qwen-3-8-27b
+      contextWindow: 262144
+      maxTokens: 65536
+      reasoning: true
+      input: [text, image]
+    - id: deepseek/deepseek-v4.1-flash  # cheap long-context
+      name: deepseek/deepseek-v4.1-flash
+      contextWindow: 1048576
+      maxTokens: 384000
+      reasoning: true
+      input: [text, image]
+    - id: anthropic/claude-opus-5.5     # frontier, spend-capped keys recommended
+      name: anthropic/claude-opus-5.5
+      contextWindow: 1000000
+      maxTokens: 64000
+      reasoning: true
+      input: [text, image]

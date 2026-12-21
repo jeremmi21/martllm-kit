@@ -1,0 +1,6 @@
+# never let a key into this repo
+*key*
+!.gitignore
+.env
+*.local.json
+uberllm/

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "martllm": {
+      "url": "https://api.martllm.com/mcp",
+      "headers": { "Authorization": "Bearer ${MARTLLM_API_KEY}" }
+    }
+  }
+}
